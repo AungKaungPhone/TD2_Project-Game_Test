@@ -30,3 +30,13 @@ int GetHazardDamage(const Hazard& hazard, int bossPhase);
 // Returns the damage dealt this frame (0 = no hit).
 // このフレームに与えたダメージを返す（0 = 当たっていない）。
 int CheckBossAttackHits(Boss& boss, Player& player);
+
+// The boss's hit box (a bit smaller than his picture, which has empty space around him).
+// ボスの当たり判定（絵には周りに余白があるので、少し小さめ）。
+Box GetBossBox(const Boss& boss);
+
+// Check every coffee mug the player threw against the boss. Call once per frame.
+// プレイヤーが投げた全てのコーヒーカップとボスの当たり判定を調べる。毎フレーム1回呼ぶ。
+// Returns the damage dealt this frame (0 = no hit).
+// このフレームに与えたダメージを返す（0 = 当たっていない）。
+int CheckPlayerShotsHitBoss(Player& player, Boss& boss);

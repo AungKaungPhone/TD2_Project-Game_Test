@@ -20,14 +20,26 @@
     <Filter Include="Boss">
       <UniqueIdentifier>{fbe6b00a-1f9f-49bf-abe0-d21ea1edd193}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Collision">
+      <UniqueIdentifier>{e0f65bea-0799-478d-83b1-f9b46fb2af13}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Globel">
+      <UniqueIdentifier>{5617f93f-600a-48c5-bf07-0f26ac6ae277}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Png">
+      <UniqueIdentifier>{eeca8a0f-1daa-428e-8565-b633d12724a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Screens">
+      <UniqueIdentifier>{b67d37d8-733f-4935-9fb0-4572d507ab7a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sounds">
+      <UniqueIdentifier>{304130ec-b104-481d-b200-9ed348e951f6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="C:\KamataEngine\Adapter\Novice.cpp">
       <Filter>KamataEngine\Adapter</Filter>
-    </ClCompile>
-    <ClCompile Include="Global.cpp">
-      <Filter>KamataEngine</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>Player</Filter>
@@ -36,7 +48,19 @@
       <Filter>Boss</Filter>
     </ClCompile>
     <ClCompile Include="Collision.cpp">
-      <Filter>KamataEngine</Filter>
+      <Filter>Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Global.cpp">
+      <Filter>Globel</Filter>
+    </ClCompile>
+    <ClCompile Include="PngBounds.cpp">
+      <Filter>Png</Filter>
+    </ClCompile>
+    <ClCompile Include="Screens.cpp">
+      <Filter>Screens</Filter>
+    </ClCompile>
+    <ClCompile Include="Sound.cpp">
+      <Filter>Sounds</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -121,13 +145,26 @@
     <ClInclude Include="C:\KamataEngine\DirectXGame\2d\ImGuiManager.h">
       <Filter>KamataEngine\Include</Filter>
     </ClInclude>
-    <ClInclude Include="Global.h" />
     <ClInclude Include="Player.h">
       <Filter>Player</Filter>
     </ClInclude>
     <ClInclude Include="Boss.h">
       <Filter>Boss</Filter>
     </ClInclude>
-    <ClInclude Include="Collision.h" />
+    <ClInclude Include="Collision.h">
+      <Filter>Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Global.h">
+      <Filter>Globel</Filter>
+    </ClInclude>
+    <ClInclude Include="PngBounds.h">
+      <Filter>Png</Filter>
+    </ClInclude>
+    <ClInclude Include="Screens.h">
+      <Filter>Screens</Filter>
+    </ClInclude>
+    <ClInclude Include="Sound.h">
+      <Filter>Sounds</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

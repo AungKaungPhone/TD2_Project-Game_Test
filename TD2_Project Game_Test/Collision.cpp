@@ -6,8 +6,8 @@
 // ============================================================
 namespace {
 
-	// Damage of each attack in phase 1 (the player has 100 HP).
-	// フェーズ1での各攻撃のダメージ（プレイヤーのHPは100）。
+	// Damage of each attack in phase 1 (the player has 150 HP).
+	// フェーズ1での各攻撃のダメージ（プレイヤーのHPは150）。
 	const int kDamageChair = 15;      // Attack 1 / 攻撃1: イス
 	const int kDamagePaper = 5;       // Attack 2 / 攻撃2: 紙（数が多いので小さめ）
 	const int kDamageLaptop = 12;     // Attack 3 / 攻撃3: ノートパソコン
@@ -115,4 +115,50 @@ int CheckBossAttackHits(Boss& boss, Player& player) {
 		return damage;
 	}
 	return 0;
+}
+
+// ============================================================
+//  Player's coffee vs the boss / プレイヤーのコーヒー vs ボス
+// ============================================================
+Box GetBossBox(const Boss& boss) {
+	const float kBossHitWidthRate = 0.58f;    // of his picture width / 絵の幅に対する割合
+	const float kBossHitHeightRate = 0.90f;   // of his picture height / 絵の高さに対する割合
+	return { boss.GetPos().x, boss.GetPos().y,
+		boss.GetWidth() * kBossHitWidthRate, boss.GetHeight() * kBossHitHeightRate };
+}
+
+int CheckPlayerShotsHitBoss(Player& player, Boss& boss) {
+	// While he casts a skill, his shield blocks the mugs: they break and do no damage.
+	// スキルを出している間は、バリアがカップを防ぐ: カップは壊れ、ダメージは与えられない。
+	if (boss.IsCasting()) {
+		Box shieldBox = GetBossBox(boss);
+		for (Shot& shot : player.GetShots()) {
+			if (!shot.alive) continue;
+			Box shotBox = { shot.x, shot.y, shot.w, shot.h };
+			if (IsBoxHit(shotBox, shieldBox)) shot.alive = false;
+		}
+		return 0;
+	}
+	// The mugs pass through him while he cannot be hurt.
+	// ボスがダメージを受けない間、カップは体をすり抜ける。
+	if (!boss.IsVulnerable()) return 0;
+
+	Box bossBox = GetBossBox(boss);
+	int total = 0;
+
+	for (Shot& shot : player.GetShots()) {
+		if (!shot.alive) continue;
+
+		Box shotBox = { shot.x, shot.y, shot.w, shot.h };
+		if (!IsBoxHit(shotBox, bossBox)) continue;
+
+		boss.TakeDamage(shot.damage);
+		total += shot.damage;
+		shot.alive = false;   // the mug breaks on hit / カップは当たると消える
+
+		// He may have just changed phase or been defeated: stop for this frame.
+		// フェーズが変わった、または倒された場合は、このフレームはここまで。
+		if (!boss.IsVulnerable()) break;
+	}
+	return total;
 }

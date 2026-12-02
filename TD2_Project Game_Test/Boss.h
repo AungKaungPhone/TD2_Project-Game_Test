@@ -39,11 +39,20 @@ public:
     void LoadResources(); // call ONCE at startup / ゲーム開始時に1回だけ呼び出す
     void Update();
     void Draw();
+    void Reset();         // start over (keeps the loaded images) / 最初からやり直す（読み込んだ画像はそのまま）
 
     void SetTarget(Vector2 playerPos) { target_ = playerPos; }
     void TakeDamage(int dmg); // call when a beer can hits him / ビール缶がボスに当たったときに呼び出す
 
     bool IsDead() const { return state_ == BossState::Dead; }
+    bool IsVulnerable() const { return state_ != BossState::Intro && state_ != BossState::PhaseChange && state_ != BossState::Dead && !IsCasting(); }
+    // While he is casting a skill (see IsCasting) he cannot be hurt, either.
+    // スキルを出している間（IsCasting を参照）も、ダメージを受けない。
+    bool IsCasting() const { return state_ == BossState::Warning || (state_ == BossState::Attack && timer_ < kCastImmuneFrames); }
+    // true from the warning until kCastImmuneFrames frames into the attack: a shield protects him, the coffee is blocked
+    // 予告から、攻撃が始まって kCastImmuneFrames フレームまでの間はtrue。バリアで守られ、コーヒーは防がれる
+    // false while he rises in, roars (phase change) or is defeated: shots pass through him
+    // 登場中、咆哮中（フェーズ移行）、撃破後はfalse。この間、カップは体をすり抜ける
     int GetHp() const { return hp_; }
     int GetPhase() const { return phase_; } // 1 or 2 / フェーズ（1 または 2）
     Vector2 GetPos() const { return pos_; }
@@ -96,6 +105,9 @@ private:
     static const int kPhaseChangeFrames = 150;
     // length of the roar when phase 2 starts (boss cannot be hurt) / フェーズ2開始時の咆哮の長さ（この間ボスは無敵）
 
+    static const int kCastImmuneFrames = 90;
+    // how long the shield stays after the attack starts (60 frames = 1 second). The warning before it is also protected.
+    // 攻撃が始まってからバリアが残る時間（60フレーム = 1秒）。その前の予告中も守られる。
     bool IsPhase2() const { return phase_ == 2; }
     int RestFrames() const { return IsPhase2() ? kRestFramesPhase2 : kRestFrames; }
     int WarningFrames() const { return IsPhase2() ? kWarningFramesPhase2 : kWarningFrames; }
@@ -125,7 +137,7 @@ private:
     float w_ = 256.0f, h_ = 256.0f;
     // boss size (match your sprite) / ボスのサイズ（スプライトに合わせる）
 
-    int hp_ = 1500, maxHp_ = 1500;
+    int hp_ = 2000, maxHp_ = 2000;
 
     int timer_ = 0;
     // frames in the current state / 現在の状態が続いているフレーム数
@@ -184,7 +196,9 @@ private:
     int texAttack_ = -1;    // sprite sheet, 4 frames / スプライトシート（4コマ）
     int texChair_ = -1;
     int texPaper_ = -1;
-    int texLaptop_ = -1;
+    int texLaptop_ = -1;        // laptop running to the right / 右へ走るノートパソコン
+    int texLaptopLeft_ = -1;    // laptop running to the left / 左へ走るノートパソコン
+    int laptopSrc_[2][4] = {};  // visible part of each laptop image: x, y, width, height (0 = right, 1 = left) / 各画像の絵がある部分（0 = 右向き、1 = 左向き）
     int texPen_ = -1;
     int texEnvelope_ = -1;
     int texBeam_ = -1;
