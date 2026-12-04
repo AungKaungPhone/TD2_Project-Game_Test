@@ -207,7 +207,7 @@ void Boss::LoadResources() {
 
 	// Load the images of objects thrown by the boss.
 	// ボスが投げる物の画像を読み込む
-	texChair_ = Novice::LoadTexture("./Resources/Boss/Phase1Chair.png");
+	texChair_ = Novice::LoadTexture("./Resources/Boss/Chair.png");
 	texPaper_ = Novice::LoadTexture("./Resources/Boss/paper.png");   // Paper sprite (drawn at its own size) / 紙のスプライト（画像そのままの大きさで描画）
 	// Laptops (laptop1_right.png / laptop1_left.png): the laptop stampede runs left to right.
 	// ノートパソコン（laptop1_right.png / laptop1_left.png）: 突進は左から右へ走る。
@@ -462,6 +462,7 @@ void Boss::UpdateAttackPaper() {
 	// そのため画面上の紙の数に上限を設けている。「indexSprite_ < kMaxSpriteCount」で止まる場合は減らす。もっと増やしたい場合は増やす。
 	const int kMaxPapers = 320;
 
+	if (timer_ == delay) paperEvent_ = true;   // the paper starts to fall: play the paper sound once / 紙が降り始める: 紙の音を1回鳴らす
 	if (timer_ < delay) return;
 	if (timer_ < delay + rainFrames && timer_ % interval == 0) {
 		int paperCount = 0;
@@ -634,6 +635,7 @@ void Boss::UpdateAttackFired() {
 		b.pos = { lockX_, 600.0f };
 		b.alive = true;
 		hazards_.push_back(b);
+		laserEvent_ = true;   // the beam fires: play the laser sound once / ビームが発射された: レーザーの音を1回鳴らす
 	}
 }
 

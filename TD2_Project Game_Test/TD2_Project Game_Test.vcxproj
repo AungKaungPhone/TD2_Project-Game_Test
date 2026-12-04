@@ -20,6 +20,7 @@
     <ProjectGuid>{631ca7a7-2d2a-4056-b107-e79fd8095fee}</ProjectGuid>
     <RootNamespace>TD2_Project_Game_Test</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>5241_GC1C_01_キムラ_GC1D_01_アウンカウン_GC1D_05_ショウ_落ちつけ_ボス</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">

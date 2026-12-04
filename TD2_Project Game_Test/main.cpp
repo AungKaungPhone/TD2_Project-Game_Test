@@ -5,7 +5,7 @@
 #include "Screens.h"
 #include "Sound.h"
 
-const char kWindowTitle[] = "TD2 Test Run";
+const char kWindowTitle[] = "5241_GC1C_キムラ_GC1D_アウンカウン_GC1D_ショウ_落ちつけ_ボス";
 
 // Game flow / ゲームの流れ
 enum class GameState {
@@ -110,6 +110,8 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 			// Tell the boss where the player is / ボスにプレイヤーの位置を教える
 			boss.SetTarget({ player.GetX(), player.GetY() });
 			boss.Update();
+			if (boss.ConsumePaperEvent()) sound.PlayPaper();   // paper starts to fall / 紙が降り始める
+			if (boss.ConsumeLaserEvent()) sound.PlayLaser();   // laser beam fires / レーザー発射
 
 			// The boss enters phase 2: play the SecondPhase sound once.
 			// ボスがフェーズ2に入った: SecondPhase の音を1回鳴らす。

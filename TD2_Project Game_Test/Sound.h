@@ -24,6 +24,8 @@ public:
 
 	void PlayThrow();          // a random throw sound / ランダムな投げる音
 	void PlayHit();            // a random hit sound / ランダムなヒット音
+	void PlayLaser();          // the boss laser sound / ボスのレーザー音
+	void PlayPaper();          // the boss paper sound / ボスの紙音
 
 	// Shows the names of the sounds that were not found (top right). Call at the end of drawing.
 	// 見つからなかった音の名前を表示する（右上）。描画の最後に呼ぶ。
@@ -44,6 +46,8 @@ private:
 	int seSecondPhase_;
 	int throwSe_[kThrowCount];
 	int hitSe_[kHitCount];
+	int seLaser_;
+	int sePaper_;
 
 	int bgmVoice_;       // the music that is playing now (voice handle) / 今鳴っているBGM（再生ハンドル）
 	int currentBgm_;     // which music it is (sound handle) / どのBGMか（音のハンドル）

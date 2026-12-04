@@ -34,6 +34,8 @@ namespace {
 	const float kBgmVolume = 0.35f;
 	const float kThrowVolume = 0.6f;
 	const float kHitVolume = 0.35f;
+	const float kPaperVolume = 0.35f;
+	const float kLaserVolume = 0.35f;
 	const float kJingleVolume = 0.7f;   // Victory, Defeat and SecondPhase / Victory・Defeat・SecondPhase
 
 	// Does the file exist? Loading a missing file can crash, so we check first.
@@ -57,6 +59,8 @@ Sound::Sound() {
 	currentBgm_ = -1;
 	lastThrow_ = -1;
 	lastHit_ = -1;
+	seLaser_ = -1;
+	sePaper_ = -1;
 }
 
 // ------------------------------------------------------------------
@@ -85,6 +89,8 @@ void Sound::LoadResources() {
 	seVictory_ = LoadSound("Victory");
 	seDefeat_ = LoadSound("Defeat");
 	seSecondPhase_ = LoadSound("SecondPhase");
+	seLaser_ = LoadSound("Laser");
+	sePaper_ = LoadSound("Paper");
 
 	char name[32];
 	for (int i = 0; i < kThrowCount; i++) {
@@ -151,6 +157,14 @@ void Sound::PlayThrow() {
 void Sound::PlayHit() {
 	int handle = hitSe_[PickRandom(kHitCount, &lastHit_)];
 	if (handle >= 0) Novice::PlayAudio(handle, false, kHitVolume);
+}
+
+void Sound::PlayLaser() {
+	if (seLaser_ >= 0) Novice::PlayAudio(seLaser_, false, kLaserVolume);
+}
+
+void Sound::PlayPaper() {
+	if (sePaper_ >= 0) Novice::PlayAudio(sePaper_, false, kPaperVolume);
 }
 
 // ============================================================

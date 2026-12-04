@@ -124,12 +124,15 @@ namespace {
 
 	// Look for a file in every folder of the list and load the first one found, or -1.
 	// リストのすべてのフォルダでファイルを探し、最初に見つかったものを読み込む。なければ -1。
+	char gLastLoadedPath[256] = "";   // the file loaded last by LoadFromScreenFolders / 最後に読み込んだファイル
+
 	int LoadFromScreenFolders(const char* fileName, bool fullScreen = false) {
 		char path[256];
 		for (int i = 0; i < kScreenFolderCount; i++) {
 			snprintf(path, sizeof(path), "%s%s", kScreenFolders[i], fileName);
 			if (FileExists(path)) {
 				int tex = Novice::LoadTexture(path);
+				snprintf(gLastLoadedPath, sizeof(gLastLoadedPath), "%s", path);
 				PngBounds bounds = {};
 				if (fullScreen && gFullScaleCount < 8 && GetPngOpaqueBounds(path, &bounds) && bounds.imageW > 0 && bounds.imageH > 0) {
 					gFullScale[gFullScaleCount].tex = tex;
@@ -177,6 +180,15 @@ namespace {
 		Novice::ScreenPrintf(x + (w - textW) / 2, y + (kKeySize - 16) / 2, "%s", label);
 	}
 
+	// ---- The ENTER picture on the main menu (169 x 140) / メインメニューのENTERの絵 ----
+	// Move it by changing these two numbers (top-left corner of the picture). / 位置はこの2つの数字で変える（絵の左上）。
+	// The empty border of the picture is cut off, and the picture is centered under the START button.
+	// 絵の透明な余白は切り取り、STARTボタンの下の中央に置く。
+	const int kEnterCenterX = 960;          // center of the picture / 絵の中心X
+	const int kEnterY = 985;                // top of the picture (the START button ends at about y 915) / 絵の上端（STARTボタンの下端は約y 915）
+	const float kEnterScale = 1.0f;         // 1.0 = original size, 0.5 = half / 1.0 = 元の大きさ、0.5 = 半分
+	const int kEnterPulseSpeed = 5;         // bigger = slower blinking / 大きいほど点滅がゆっくり
+
 	// Confetti colors / 紙吹雪の色
 	const unsigned int kConfettiColors[6] = {
 		0xFF5252FF, 0xFFD54FFF, 0x69F0AEFF, 0x40C4FFFF, 0xE040FBFF, 0xFFFFFFFF
@@ -189,6 +201,17 @@ namespace {
 // ============================================================
 void Screens::LoadResources() {
 	texTitle_ = LoadIfExists(kPathTitle);
+	texEnter_ = LoadFromScreenFolders("enter.png");   // Resources/clear/enter.png, Resources/Boss/clear/enter.png ...
+	enterSrc_[0] = 0; enterSrc_[1] = 0; enterSrc_[2] = 169; enterSrc_[3] = 140;
+	if (texEnter_ >= 0) {
+		PngBounds enterBounds = {};
+		if (GetPngOpaqueBounds(gLastLoadedPath, &enterBounds) && enterBounds.w > 0 && enterBounds.h > 0) {
+			enterSrc_[0] = enterBounds.x;
+			enterSrc_[1] = enterBounds.y;
+			enterSrc_[2] = enterBounds.w;
+			enterSrc_[3] = enterBounds.h;
+		}
+	}
 	texGameOver_ = LoadFromScreenFolders("gameover.png", true);
 	texVictory_ = LoadFromScreenFolders("clear.png", true);
 	if (texVictory_ < 0) texVictory_ = LoadFromScreenFolders("victory.png", true);   // the old name / 以前の名前
@@ -322,6 +345,18 @@ void Screens::DrawTitle() {
 	if (startFrameCount_ > 0) {
 		int frame = (titleFrame_ / kStartFrameSpeed) % startFrameCount_;
 		DrawFullScreen(texStart_[frame]);
+	}
+
+	// The ENTER picture fades in and out gently so the player knows what to press.
+	// ENTERの絵がゆっくり点滅して、押すキーを知らせる。
+	if (texEnter_ >= 0) {
+		float wave = 0.5f + 0.5f * sinf((float)titleFrame_ * 0.5f / (float)kEnterPulseSpeed);
+		unsigned int alpha = (unsigned int)(150.0f + 105.0f * wave);   // 150 to 255 / 150〜255
+		int drawW = (int)((float)enterSrc_[2] * kEnterScale);
+		int drawH = (int)((float)enterSrc_[3] * kEnterScale);
+		int left = kEnterCenterX - drawW / 2;
+		Novice::DrawQuad(left, kEnterY, left + drawW, kEnterY, left, kEnterY + drawH, left + drawW, kEnterY + drawH,
+			enterSrc_[0], enterSrc_[1], enterSrc_[2], enterSrc_[3], texEnter_, 0xFFFFFF00u | alpha);
 	}
 }
 

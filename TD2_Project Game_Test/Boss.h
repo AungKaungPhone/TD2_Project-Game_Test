@@ -58,6 +58,10 @@ public:
     Vector2 GetPos() const { return pos_; }
     float GetWidth() const { return w_; }
     float GetHeight() const { return h_; }
+    // True once when the paper rain starts / the laser beam fires (used to play the sounds). Call every frame.
+    // 紙の雨が始まったとき・レーザーが発射されたときに1回だけtrueになる（音を鳴らすのに使う）。毎フレーム呼ぶ。
+    bool ConsumePaperEvent() { bool e = paperEvent_; paperEvent_ = false; return e; }
+    bool ConsumeLaserEvent() { bool e = laserEvent_; laserEvent_ = false; return e; }
     const std::vector<Hazard>& GetHazards() const { return hazards_; }
     std::vector<Hazard>& GetHazards() { return hazards_; }
     // The non-const version lets Collision remove an attack that hit the player.
@@ -137,7 +141,7 @@ private:
     float w_ = 256.0f, h_ = 256.0f;
     // boss size (match your sprite) / ボスのサイズ（スプライトに合わせる）
 
-    int hp_ = 2000, maxHp_ = 2000;
+    int hp_ = 1500, maxHp_ = 1500;
 
     int timer_ = 0;
     // frames in the current state / 現在の状態が続いているフレーム数
@@ -160,6 +164,10 @@ private:
 
     Vector2 aimDir_{ 0.0f, 1.0f };
     // locked aim direction of the current pen burst / ペンの連射で固定した狙いの方向
+
+    bool paperEvent_ = false;
+    bool laserEvent_ = false;
+    // sound events, see ConsumePaperEvent / ConsumeLaserEvent / 音のイベント
 
     bool markerOn_ = false;
     // YOU'RE FIRED: show the target marker / ロックオンの照準を表示するか

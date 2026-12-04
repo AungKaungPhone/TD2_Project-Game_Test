@@ -60,5 +60,7 @@ private:
 	int texGameOver_ = -1;
 	int texVictory_ = -1;
 	int texPaused_ = -1;
+	int enterSrc_[4] = {};                  // the visible part of the ENTER picture: x, y, width, height / ENTERの絵の見えている部分: x, y, 幅, 高さ
+	int texEnter_ = -1;                     // the ENTER picture of the main menu (169 x 140) / メインメニューのENTERの絵（169 x 140）
 	int texNumber_[10] = {};                // pictures of the digits 0 to 9 (56 x 88) / 数字0〜9の絵（56 x 88）
 };
